@@ -1,0 +1,31 @@
+.message-bubble {
+  max-width: 70%;
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+/* 🧑 User bubbles (right-aligned, gray) */
+.message-bubble.user {
+  background-color: #e5e5ea;
+  color: #111;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+/* 🤖 Charley bubbles (left-aligned, red theme) */
+.message-bubble.charley {
+  background-color: #ff3b30;
+  color: #fff;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
