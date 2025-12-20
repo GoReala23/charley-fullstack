@@ -18,7 +18,7 @@ type LoginResponse = {
 };
 
 const DEFAULT_ROOT = "http://localhost:5050/api";
-const ROOT = import.meta.env.VITE_PINEALMIND_API_URL ?? DEFAULT_ROOT;
+const ROOT = import.meta.env.VITE_API_URL ?? DEFAULT_ROOT;
 
 // MVP-only credentials (do not ship in public builds)
 const DEV_EMAIL = "charley@pinealmind.ai";

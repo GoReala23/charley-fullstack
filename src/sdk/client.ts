@@ -11,7 +11,7 @@
 import axios, { type AxiosInstance } from "axios";
 
 const DEFAULT_ROOT = "http://localhost:5050/api";
-const ROOT = import.meta.env.VITE_PINEALMIND_API_URL ?? DEFAULT_ROOT;
+const ROOT = import.meta.env.VITE_API_URL ?? DEFAULT_ROOT;
 
 export const TOKEN_KEY = "pinealToken";
 

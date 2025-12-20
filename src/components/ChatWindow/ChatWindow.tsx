@@ -21,7 +21,8 @@
 
 import React, { useState } from "react";
 import "./ChatWindow.css";
-import { sendThought } from "../../sdk/brain";
+// import { sendThought } from "../../sdk/brain";
+import { think } from "../../sdk";
 import MessageBubble, {
  type MessageBubbleProps,
 } from "../MessageBubble/MessageBubble";
@@ -32,26 +33,34 @@ const ChatWindow: React.FC = () => {
   const [messages, setMessages] = useState<MessageBubbleProps[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [conversationId, setConversationId] = useState<string | null>(null);
 
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
 
-    const userMessage: MessageBubbleProps = { role: "user", text: input };
-    setMessages((prev) => [...prev, userMessage]);
+    const message = input.trim();
+
+    setMessages((prev) => [...prev, { role: "user", text: message }]);
     setInput("");
     setIsLoading(true);
 
     try {
-      const insight = await sendThought(input);
-      const charleyReply: MessageBubbleProps = { role: "charley", text: insight };
-      setMessages((prev) => [...prev, charleyReply]);
+      const result = await think({ message, conversationId: conversationId ?? undefined });
+      setConversationId(result.conversationId);
+
+      setMessages((prev) => [
+        ...prev,
+        { role: "charley", text: result.reply },
+      ]);
     } catch (error) {
-      console.error("⚠️ Error sending thought:", error);
-      const fallback: MessageBubbleProps = {
-        role: "charley",
-        text: "⚠️ PinealMind link failed.",
-      };
-      setMessages((prev) => [...prev, fallback]);
+      console.error("⚠️ Chatbot send failed:", error);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "charley",
+          text: "⚠️ Backend request failed. Check console/network for status code.",
+        },
+      ]);
     } finally {
       setIsLoading(false);
     }
